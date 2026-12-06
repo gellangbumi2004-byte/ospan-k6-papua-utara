@@ -9,6 +9,7 @@ Dashboard: folder `docs/` (aktifkan GitHub Pages dari branch `main`, folder `/do
 2. `python scripts/s1_small.py RAW_KECIL OUT` (pasut, klorofil, Niño3.4, GEBCO)
 3. `python scripts/s2_main.py RAW_BESAR RAW_KECIL OUT` (Ekman, R, arus pantai, regresi, budget panas)
 4. `python scripts/s3_laporan.py OUT` (ringkasan teknis .docx)
+5. `python scripts/s5_panduan.py OUT FOLDER_SCREENSHOT` (panduan membaca dashboard untuk awam; PDF di `laporan/Panduan_Membaca_Dashboard_K6.pdf`)
 5. `python scripts/s4_dashboard_data.py RAW_BESAR RAW_KECIL OUT docs` (berkas `docs/data/` untuk dashboard)
 
 `OUT` harus berisi subfolder `data_turunan/` dan `figs/`. Prediksi B1 terkunci ada di `docs/data/prediksi_b1.json`.
