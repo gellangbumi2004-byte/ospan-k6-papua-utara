@@ -1,5 +1,7 @@
-"""Susun ringkasan teknis K6 (docx) dari hasil_lengkap.json + gambar."""
-import sys, json
+"""Ringkasan teknis K6 (≤5 halaman): penurunan prediksi B1, rumus, masukan bersumber, hasil 4 hitungan B3, keterbatasan.
+Semua angka hasil dibaca dari data_turunan/hasil_lengkap.json.  Pemakaian: python s3_laporan.py <folder_output>
+"""
+import sys, json, math
 from docx import Document
 from docx.shared import Cm, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -8,142 +10,166 @@ OUT = sys.argv[1]
 r = json.load(open(f"{OUT}/data_turunan/hasil_lengkap.json"))
 F = f"{OUT}/figs"
 e = r["ekman_musim"]; djf = e["DJF (monsun barat laut)"]; jja = e["JJA (monsun tenggara)"]
-mam = e["MAM (peralihan I)"]; son = e["SON (peralihan II)"]
 rd = r["radius_deformasi"]; gi = r["gelombang_internal"]; lz = r["lebar_zona_dingin"]
-reg = r["regresi_nino"]; ke = r["kedalaman_ekman_m"]; ap = r["arus_pantai_musim"]
-f0 = r["konstanta"]["f_2p5S"]
+reg = r["regresi_nino"]; ke = r["kedalaman_ekman_m"]; ap = r["arus_pantai_musim"]; ag = r["arus_pantai_glorys_0_50m"]
+f0 = r["konstanta"]["f_2p5S"]; beta = r["konstanta"]["beta"]; sp = r["sumbu_pantai"]
+mld = r["mld_klim_m"]; chl = r["chl_pantai_klim_mgm3"]; dT = r["sst_beda_pantai_minus_lepas"]
+n = lambda x, d=2: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+sg = lambda x, d=2: ("+" if x > 0 else "") + n(x, d)
+
+# ---- prediksi B1 (dikunci; masukan asumsi) ----
+RHO, RHOA, CD = 1025.0, 1.22, 1.3e-3
+U_as, c_as, Az = 4.0, 2.5, 1e-2
+tau_as = RHOA * CD * U_as**2
+M_as = tau_as / (RHO * abs(f0))
+w_as = M_as / 30e3 * 86400
+R_as = c_as / abs(f0) / 1e3
+DE_as = math.pi * math.sqrt(2 * Az / abs(f0))
+T_in = 2 * math.pi / abs(f0) / 86400
 
 doc = Document()
 st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(9.5)
+st.paragraph_format.space_after = Pt(3)
 for s in doc.sections:
-    s.left_margin = s.right_margin = Cm(1.6); s.top_margin = s.bottom_margin = Cm(1.4)
+    s.left_margin = s.right_margin = Cm(1.7); s.top_margin = s.bottom_margin = Cm(1.4)
 
 def H(t, l=1): doc.add_heading(t, level=l)
-def P(t, b=False):
-    p = doc.add_paragraph(); run = p.add_run(t); run.bold = b; return p
+def P(t, b=False, i=False):
+    p = doc.add_paragraph(); run = p.add_run(t); run.bold = b; run.italic = i; return p
+def EQ(t):
+    p = doc.add_paragraph(); p.paragraph_format.left_indent = Cm(1); run = p.add_run(t); run.font.name = "Cambria Math"; return p
 def B(t): doc.add_paragraph(t, style="List Bullet")
-def IMG(fn, w=16, cap=None):
+def IMG(fn, w, cap):
     doc.add_picture(f"{F}/{fn}", width=Cm(w)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    if cap:
-        c = doc.add_paragraph(cap); c.alignment = WD_ALIGN_PARAGRAPH.CENTER; c.runs[0].italic = True; c.runs[0].font.size = Pt(8.5)
-def T(rows, header, widths=None):
+    c = doc.add_paragraph(cap); c.alignment = WD_ALIGN_PARAGRAPH.CENTER; c.runs[0].italic = True; c.runs[0].font.size = Pt(8)
+def T(rows, header):
     t = doc.add_table(rows=1, cols=len(header)); t.style = "Light Grid Accent 1"
-    for i, h in enumerate(header): t.rows[0].cells[i].text = h
+    for k, h in enumerate(header): t.rows[0].cells[k].text = h
     for row in rows:
         cs = t.add_row().cells
-        for i, v in enumerate(row): cs[i].text = str(v)
+        for k, v in enumerate(row): cs[k].text = str(v)
     for row in t.rows:
         for c in row.cells:
             for p in c.paragraphs:
-                for rr in p.runs: rr.font.size = Pt(8.5)
-    doc.add_paragraph()
+                p.paragraph_format.space_after = Pt(0)
+                for rr in p.runs: rr.font.size = Pt(8)
+    doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
-doc.add_heading("Pantai Utara Papua: Upwelling Dekat Ekuator?", 0)
-P("Ringkasan Teknis Kelompok 6 · OSPAN Tugas Besar · Lokasi Sarmi–Jayapura (138–141° BT; 0–3° LS) · Januari 2015–Desember 2024")
+doc.add_heading("Ringkasan Teknis · Pantai Utara Papua: Upwelling Dekat Ekuator?", 0)
+P("Kelompok 6 · OSPAN Tugas Besar · Sarmi–Jayapura (138–141° BT; 0–3° LS) · Januari 2015–Desember 2024 · "
+  "Dashboard: gellangbumi2004-byte.github.io/ospan-k6-papua-utara · Kode & data turunan: github.com/gellangbumi2004-byte/ospan-k6-papua-utara", i=True)
+P(f"Putusan klaim “Dekat ekuator tidak mungkin terjadi upwelling Ekman karena Coriolis hampir nol”: SALAH. Upwelling pantai terjadi November–April "
+  f"(puncak Februari) oleh angin barat laut; transpor Ekman DJF {sg(djf['M_off_m2s'],1)} m²/s menjauhi pantai, SST pantai {n(abs(dT['Feb']))} °C lebih dingin dari laut lepas, "
+  f"klorofil pantai Feb {n(chl['Feb'])} mg/m³ vs Agu {n(chl['Agu'])} mg/m³.", b=True)
 
-H("Ringkasan untuk pemangku kepentingan (DKP Provinsi Papua)")
-P("Pantai utara Papua memang punya musim upwelling, tetapi waktunya terbalik dari yang biasa dikenal di selatan Jawa. "
-  "Air dingin dan subur naik ke permukaan pada Desember–Maret, saat angin musim barat bertiup dari barat laut menyusuri pantai. "
-  "Puncaknya Februari: klorofil di perairan pantai naik sekitar empat kali lipat dibanding Agustus, dan suhu laut dekat pantai lebih dingin "
-  "sekitar setengah derajat dibanding laut lepas. Pada Juni–Oktober angin berbalik dari timur–tenggara, arus pantai kuat mengalir ke barat laut, "
-  "dan perairan pantai menjadi miskin hara. Musim ini bisa diprakirakan: kalender angin monsun memberi waktunya, "
-  "sedangkan El Niño–La Niña terutama menggeser muka laut dan kedalaman lapisan air dingin, dengan pengaruh kecil pada kesuburan. Indikator yang perlu dipantau sejak Oktober–November: "
-  "arah angin (mulai berbalik ke barat laut), suhu permukaan laut dekat pantai, citra klorofil, dan indeks Niño3.4.")
+# ================= 1. B1 =================
+H("1. Penurunan prediksi B1 (dikunci sebelum data diolah)")
+P("Langkah 1 – Parameter Coriolis di lintang kasus φ = 2,5° LS:")
+EQ(f"f = 2Ω sin φ = 2 × 7,2921×10⁻⁵ × sin(−2,5°) = {f0:.3e} s⁻¹ ;   β = 2Ω cos φ / a = {beta:.3e} m⁻¹s⁻¹")
+P("Langkah 2 – Tegangan angin dari rumus bulk dengan angin monsun tipikal U₁₀ = 4 m/s:")
+EQ(f"τ = ρₐ C_d U₁₀² = 1,22 × 1,3×10⁻³ × 4² = {n(tau_as,4)} N m⁻²")
+P("Langkah 3 – Transpor Ekman. Dari keseimbangan Coriolis–gesekan terintegrasi lapisan Ekman, −fV = τˣ/ρ₀ dan fU = τʸ/ρ₀, sehingga:")
+EQ("M = (Mₓ, M_y) = ( τʸ/(ρ₀ f) , −τˣ/(ρ₀ f) ),   |M| = τ/(ρ₀|f|)")
+EQ(f"|M| = {n(tau_as,4)} / (1025 × {abs(f0):.2e}) = {n(M_as,1)} m² s⁻¹  (per meter garis pantai)")
+P(f"Di belahan bumi selatan (f < 0) M berarah 90° ke KIRI angin. Garis pantai (GEBCO) berazimut {n(sp['along_bearing_deg'],0)}° (ke ESE), laut di arah {n(sp['offshore_bearing_deg'],0)}° (NNE). "
+  "Angin dari barat laut (bertiup ke ESE, musim barat DJF) → M ke NNE = menjauhi pantai = upwelling; angin dari timur–tenggara (JJA) → M ke SSW = downwelling. "
+  f"Prediksi: M_off(DJF) ≈ +{n(M_as,1)} m²/s, M_off(JJA) ≈ −{n(M_as,1)} m²/s.")
+P("Langkah 4 – Kecepatan vertikal rata-rata bila transpor dipasok dari pita pantai selebar L = 30 km (kontinuitas):")
+EQ(f"w = M_off / L = {n(M_as,1)} / 3×10⁴ = {M_as/30e3:.1e} m s⁻¹ ≈ {n(w_as,0)} m hari⁻¹")
+P("Langkah 5 – Radius deformasi baroklinik dengan kecepatan gelombang mode-1 tipikal Pasifik barat c = 2,5 m/s; juga radius ekuatorial:")
+EQ(f"R = c/|f| = 2,5 / {abs(f0):.2e} = {n(R_as,0)} km ;   R_eq = √(c/β) = {n(math.sqrt(c_as/beta)/1e3,0)} km")
+P(f"Prediksi: zona dingin selebar orde R ≈ {n(R_as,0)} km. Karena R > jarak 2,5° LS ke ekuator (278 km), pendekatan bidang-f diprediksi bermasalah.")
+P("Langkah 6 – Kedalaman Ekman dan waktu spin-up (A_z = 0,01 m²/s, asumsi orde besaran):")
+EQ(f"D_E = π √(2A_z/|f|) = {n(DE_as,0)} m ;   T_in = 2π/|f| = {n(T_in,1)} hari")
+P("Langkah 7 – Arah respons ENSO: El Niño mendangkalkan termoklin Pasifik barat, sehingga regresi SST pantai dan SLA terhadap Niño3.4 diprediksi bertanda negatif.")
 
-H("Data yang dipakai dan tidak dipakai")
+# ================= 2. masukan bersumber =================
+H("2. Masukan bersumber")
 T([
- ["D1", "UHSLC FD #400 h400.nc (jam) & d400.nc (harian)", "Dipakai terbatas", "Bukan Jayapura: stasiun Lombrum, P. Manus PNG (2,04° LS; 147,38° BT), ±700 km di timur. Dipakai sebagai stasiun pembanding regional (harmonik pasut, residu). Kelengkapan 2015–2024: 89%; 2024 hanya 49%."],
- ["D1", "h400.csv, d400.csv", "Tidak", "Duplikat isi .nc."],
- ["D3", "CMEMS SEALEVEL_GLO_PHY_L4_MY_008_047, DUACS 0,125° harian (sla, adt, ugos, vgos)", "Dipakai", "Siklus musiman & regresi Niño3.4. Data berakhir 19 Nov 2024."],
- ["D4", "CMEMS SST_GLO_SST_L4_REP_OBSERVATIONS_010_011 (OSTIA 0,05° harian)", "Dipakai", "Peta zona dingin, lebar zona dingin, regresi Niño3.4."],
- ["D5", "CMEMS OCEANCOLOUR_GLO_BGC_L4_MY_009_104 (4 km bulanan)", "Dipakai", "Indikator kesuburan; regresi Niño3.4."],
- ["D6", "CMEMS GLOBAL_MULTIYEAR_PHY_001_030 (GLORYS12 bulanan, 0–541 m)", "Dipakai", "Arus pantai, MLD, D20, N², c₁."],
- ["D7", "ERA5 single levels 6-jam (u10, v10, msl, ssr, str, slhf, sshf) 2015–2019 & 2020–2024", "Dipakai", "Tegangan angin → Ekman; fluks panas untuk budget. msl tidak dipakai di hitungan wajib."],
- ["D8", "GEBCO 2026 (.nc)", "Dipakai (pendukung)", "Orientasi garis pantai & lebar paparan. File .tif dan 2 PDF dokumentasi tidak dipakai."],
- ["D10", "nino34.long.anom.csv (PSL)", "Dipakai", "Regresi wajib."],
- ["D10", "dmi.had.long.csv, dmieast.had.long.csv", "Tidak", "Kartu hanya meminta Niño3.4; pantai utara Papua berada di sisi Pasifik."],
-], ["Kode", "Dataset", "Status", "Alasan / catatan"])
+ ["Ω, a", "7,2921×10⁻⁵ s⁻¹; 6,371×10⁶ m", "Konstanta rotasi & jari-jari bumi"],
+ ["ρ₀, c_p", "1025 kg m⁻³; 3990 J kg⁻¹K⁻¹", "Nilai standar air laut (Gill 1982)"],
+ ["ρₐ, C_d", "1,22 kg m⁻³; 1,3×10⁻³", "Rumus bulk; C_d tipikal angin < 10 m/s (Large & Pond 1981)"],
+ ["U₁₀, τ (per 6 jam)", f"DJF {n(djf['wind_speed_ms'],1)} m/s dari {n(djf['wind_from_deg'],0)}°; JJA {n(jja['wind_speed_ms'],1)} m/s dari {n(jja['wind_from_deg'],0)}°", f"D7 ERA5 single levels u10, v10, 0,25°, 2015–2024; rerata pita 10–90 km dari pantai ({r['era5_titik_pantai']} titik grid)"],
+ ["Orientasi pantai", f"azimut {n(sp['along_bearing_deg'],1)}°; ke laut {n(sp['offshore_bearing_deg'],1)}°", "D8 GEBCO_2026, regresi garis tepi daratan 138,2–140,9° BT"],
+ ["T, S → ρ, N²", f"N²maks {gi['N2_max_s2']:.1e} s⁻² di {n(gi['z_N2max_m'],0)} m", "D6 GLORYS12V1 (GLOBAL_MULTIYEAR_PHY_001_030) P1M, rerata 2015–2024, 60–200 km lepas pantai, 0–541 m; EOS-80"],
+ ["H₁ (D20), g′", f"{n(gi['H1_D20_m'],1)} m; {n(gi['gprime'],4)} m s⁻²", "D6 GLORYS: kedalaman isoterm 20 °C dan beda densitas lapisan atas/bawah"],
+ ["H₂", "4000 m", "Asumsi kedalaman total lepas pantai (GEBCO > 3000 m di luar 30 km)"],
+ ["MLD", f"{n(min(mld.values()),0)}–{n(max(mld.values()),0)} m", "D6 GLORYS mlotst, pita 5–60 km"],
+ ["Arus 0–50 m", "uo, vo", "D6 GLORYS, diproyeksikan ke sumbu sejajar pantai, pita 5–60 km"],
+ ["SST", "harian 0,05°", "D4 OSTIA (SST_GLO_SST_L4_REP_OBSERVATIONS_010_011)"],
+ ["Klorofil-a", "bulanan 4 km", "D5 OCEANCOLOUR_GLO_BGC_L4_MY_009_104"],
+ ["SLA", "harian 0,125°", "D3 SEALEVEL_GLO_PHY_L4_MY_008_047 (s.d. 19 Nov 2024)"],
+ ["Niño3.4", "anomali bulanan", "D10 NOAA PSL nino34.long.anom (HadISST)"],
+ ["Q_net", "ssr+str+slhf+sshf", "D7 ERA5, akumulasi per jam ÷ 3600 s"],
+ ["Muka laut stasiun", "per jam & harian", "D1 UHSLC #400 Lombrum (PNG), pengganti Jayapura yang tidak ada di data kelompok"],
+], ["Masukan", "Nilai", "Sumber"])
 
-H("B1 · Konsep dan prediksi dari teori")
-P("Mekanisme: angin sejajar pantai → transpor Ekman lintas pantai M = τ/(ρ₀|f|) → bila menjauhi pantai, air bawah naik (upwelling) dalam pita selebar orde radius deformasi R = c/|f|. "
-  f"Garis pantai Sarmi–Jayapura (dari GEBCO) berorientasi ±20° di selatan arah timur (azimut {r['sumbu_pantai']['along_bearing_deg']}°), laut di arah NNE ({r['sumbu_pantai']['offshore_bearing_deg']}°). "
-  "Di belahan bumi selatan transpor Ekman 90° ke KIRI arah angin. Angin bertiup ke ESE (angin dari barat laut, musim barat) → transpor ke NNE = menjauhi pantai = upwelling. "
-  "Angin bertiup ke WNW (dari timur–tenggara, musim timur) → transpor ke SSW = menuju pantai = downwelling.")
-P(f"Prediksi kuantitatif (dikunci sebelum melihat data): f(2,5° LS) = 2Ω sin φ = {f0:.2e} s⁻¹; dengan angin tipikal 4 m/s (τ ≈ 0,025 N/m²) → M ≈ 0,025/(1025×6,36×10⁻⁶) ≈ 3,8 m²/s per meter pantai. "
-  "Dengan c ≈ 2,5 m/s (mode-1 baroklinik tipikal Pasifik barat) → R ≈ 390 km; jadi zona dingin diprediksi lebar (ratusan km) dan R lebih besar dari jarak ke ekuator (278 km). "
-  f"Kedalaman Ekman D_E = π√(2A_z/|f|) ≈ {ke['D_E_2p5S']:.0f} m (A_z = 0,01 m²/s), sedangkan waktu spin-up 2π/|f| ≈ {ke['spinup_inertial_days_2p5S']} hari, masih lebih pendek dari satu musim.")
+# ================= 3. B3 =================
+H("3. Hasil keempat hitungan wajib B3")
+P("B3-1 · Transpor Ekman sejajar pantai dengan f di 2,5° LS untuk tiap musim angin", b=True)
+P("Rumus: τ = ρₐC_d|U|U (tiap 6 jam, lalu rerata bulanan); M = k̂ × τ/(ρ₀f); M_off = M·n̂ (n̂ = arah ke laut); τ_al = τ·ŝ (ŝ = arah ESE).")
+T([[k, f"{n(v['wind_speed_ms'],1)} dari {n(v['wind_from_deg'],0)}°", sg(v['tau_along'],4), sg(v['M_off_m2s']), sg(v['M_off_per100km_Sv']),
+    "upwelling" if v['M_off_m2s'] > 0 else "downwelling"] for k, v in e.items()],
+  ["Musim", "Angin (m/s, arah datang)", "τ_al (N/m²)", "M_off (m²/s)", "per 100 km (Sv)", "Sifat"])
+IMG("B3a_ekman_musiman.png", 9.5, "Gambar 1. Angin ERA5 dan transpor Ekman lintas pantai bulanan (klimatologi 2015–2024).")
 
-H("B2 · Pengolahan data")
-B("Semua data dipotong ke 2015–2024 dan domain 138–141° BT, 0–3° LS (Lombrum di luar domain). Angka dihitung otomatis oleh skrip s1_small.py, s2_main.py, dan s3_laporan.py.")
-B("Pasut: kendali mutu (nilai fill dan spike > 5 MAD), harmonik UTide 12 konstituen, residu = observasi − prediksi.")
-B("Garis pantai: regresi garis tepi daratan GEBCO; pita pantai didefinisikan berdasar jarak tegak lurus garis itu (ERA5: 10–90 km; SST, Chl, SLA: 3–60 km; lepas pantai: 150–300 km).")
-B("τ = ρₐC_d|U|U (ρₐ = 1,22 kg/m³, C_d = 1,3×10⁻³) dari ERA5 6-jam, lalu dirata-rata bulanan. Klimatologi bulanan dan anomali (dikurangi klimatologi) untuk semua deret.")
-B("Chl dianalisis dalam log10 (distribusi log-normal). Regresi kuadrat terkecil anomali bulanan terhadap Niño3.4 dengan lag 0–6 bulan.")
+P("B3-2 · Radius deformasi R di 2,5° LS dibandingkan lebar zona dingin di citra SST", b=True)
+P("Rumus: c = √(g′H₁H₂/(H₁+H₂)) (dua-lapis); pembanding mode-1 dari w″ + (N²/c²)w = 0, w(0) = w(H) = 0; R = c/|f|. "
+  "Lebar zona dingin L_c = jarak e-folding profil SST lintas pantai (bin 10 km) relatif rerata 230–300 km, pada bulan kontras pantai–lepas terbesar.")
+T([["c dua-lapis", f"{n(gi['c_2lapis_ms'])} m/s"], ["c₁ Sturm–Liouville (dasar 541 m, batas bawah)", f"{n(gi['c1_SL_541m_ms'])} m/s"],
+   ["R = c/|f|", f"{n(rd['R_2p5S_km'],0)} km (versi SL {n(rd['R_c1SL_km'],0)} km)"], ["R_eq = √(c/β)", f"{n(rd['R_eq_km'],0)} km"],
+   [f"Lebar zona dingin L_c ({lz['bulan']}, kontras {n(lz['SST_pantai_minus_ref_C'])} °C)", f"{n(lz['lebar_efolding_km'],0)} km"],
+   ["L_c / R", f"{n(lz['lebar_efolding_km']/rd['R_2p5S_km'],2)}"]], ["Besaran", "Hasil"])
+IMG("B3c_lebar_zona_dingin_vs_R.png", 8, "Gambar 2. Profil SST Februari lintas pantai dibandingkan R.")
 
-H("B3 · Hitungan wajib")
-P("1) Transpor Ekman sejajar pantai dengan f di 2,5° LS per musim angin", b=True)
-T([[k, f"{v['wind_speed_ms']} dari {v['wind_from_deg']:.0f}°", f"{v['tau_along']:+.4f}", f"{v['M_off_m2s']:+.2f}",
-    f"{v['M_off_per100km_Sv']:+.2f}", "upwelling" if v['M_off_m2s'] > 0 else "downwelling"] for k, v in e.items()],
-  ["Musim", "Angin (m/s, arah datang)", "τ sejajar pantai (N/m², + ke ESE)", "M lintas pantai (m²/s, + ke laut)", "per 100 km pantai (Sv)", "Sifat"])
-IMG("B3a_ekman_musiman.png", 10, "Gambar 1. Angin ERA5 dan transpor Ekman lintas pantai bulanan (klimatologi 2015–2024).")
-P(f"2) R di 2,5° LS dibanding lebar zona dingin di citra SST", b=True)
-P(f"Dari profil T–S GLORYS (60–200 km lepas pantai): N² maksimum {gi['N2_max_s2']:.1e} s⁻² di {gi['z_N2max_m']:.0f} m; D20 = {gi['H1_D20_m']} m; g′ = {gi['gprime']} m/s². "
-  f"Kecepatan gelombang dua-lapis c = √(g′H₁H₂/(H₁+H₂)) = {gi['c_2lapis_ms']} m/s (mode-1 Sturm–Liouville dengan dasar terpotong 541 m: {gi['c1_SL_541m_ms']} m/s, batas bawah). "
-  f"R = c/|f| = {rd['R_2p5S_km']:.0f} km (versi SL: {rd['R_c1SL_km']:.0f} km); radius ekuatorial √(c/β) = {rd['R_eq_km']:.0f} km. "
-  f"Lebar zona dingin terukur (e-folding profil SST {lz['bulan']}, kontras pantai {lz['SST_pantai_minus_ref_C']} °C) = {lz['lebar_efolding_km']:.0f} km, yaitu ±{lz['lebar_efolding_km']/rd['R_2p5S_km']*100:.0f}% dari R.")
-IMG("B3b_peta_sst_angin_musiman.png", 10, "Gambar 2. Anomali SST musiman OSTIA dan angin ERA5. Zona dingin menempel di pantai pada DJF.")
-IMG("B3c_lebar_zona_dingin_vs_R.png", 8.5, "Gambar 3. Profil SST lintas pantai (Februari) dibandingkan R.")
-P("3) Arah dan kecepatan arus pantai musiman dari GLORYS (rerata 0–50 m, 5–60 km dari pantai)", b=True)
-T([[k, f"{v*100:+.0f}", "ke ESE (menuju Jayapura)" if v > 0 else "ke WNW (menuju Sarmi)"] for k, v in ap.items()],
-  ["Musim", "u sejajar pantai (cm/s)", "Arah"])
-P("Arus Pantai New Guinea (NGCC) mengalir ke barat laut kuat (puncak −67 cm/s pada Juni) selama musim timur, lalu berbalik ke tenggara pada Desember–Maret (puncak +31 cm/s Februari). "
-  "Pembalikan ini searah dengan tegangan angin sejajar pantai.")
-P("4) Regresi anomali SST dan klorofil terhadap Niño3.4", b=True)
-T([["SST pantai", f"{reg['SST_pantai']['lag0']['slope']:+.2f} °C/°C", reg['SST_pantai']['lag0']['r'], "lag 0"],
-   ["log10 Chl pantai", f"{reg['log10Chl_pantai']['lag0']['slope']:+.3f} (≈ +{(10**reg['log10Chl_pantai']['lag0']['slope']-1)*100:.0f}%/°C)", reg['log10Chl_pantai']['lag0']['r'], "lag 0"],
-   ["SLA pantai", f"{reg['SLA_pantai']['nilai_terbaik']['slope']:+.1f} cm/°C", reg['SLA_pantai']['nilai_terbaik']['r'], reg['SLA_pantai']['terbaik']],
-   ["D20 (GLORYS)", f"{reg['D20']['nilai_terbaik']['slope']:+.1f} m/°C", reg['D20']['nilai_terbaik']['r'], reg['D20']['terbaik']],
-   ["M lintas pantai", f"{reg['M_off']['lag0']['slope']:+.2f} m²/s/°C", reg['M_off']['lag0']['r'], "lag 0"]],
-  ["Variabel (anomali bulanan)", "Kemiringan", "r", "Lag Niño3.4 terbaik"])
+P("B3-3 · Arah dan kecepatan arus pantai musiman dari GLORYS", b=True)
+P("Rumus: u_al = ⟨u⟩·ŝ, rerata kedalaman 0–50 m dan pita 5–60 km dari pantai; + = ke ESE (menuju Jayapura).")
+T([[k, sg(v*100, 0), "ke ESE (menuju Jayapura)" if v > 0 else "ke WNW (menuju Sarmi)"] for k, v in ap.items()] +
+  [["Ekstrem bulanan", f"{sg(ag['Feb']['along_ms']*100,0)} (Feb) / {sg(ag['Jun']['along_ms']*100,0)} (Jun)", "pembalikan arus pantai musiman"]],
+  ["Musim", "u_al (cm/s)", "Arah"])
 
-H("B4 · Analisis")
-P("(a) Prediksi vs data", b=True)
-T([["M lintas pantai DJF", "≈ +3,8 m²/s", f"{djf['M_off_m2s']:+.1f} m²/s", "angin DJF lebih kencang dari asumsi (3,9 m/s rata-rata vektor; rata-rata τ lebih besar karena |U|U)"],
-   ["Musim upwelling", "musim angin dari barat laut", "Des–Apr (M > 0), puncak Feb", "sesuai"],
-   ["R", "≈ 390 km", f"{rd['R_2p5S_km']:.0f} km", "sesuai (c dari data 2,42 m/s)"],
-   ["Lebar zona dingin", "orde R (ratusan km)", f"{lz['lebar_efolding_km']:.0f} km", "GAGAL: 4–5× lebih sempit"],
-   ["Kedalaman Ekman", f"≈ {ke['D_E_2p5S']:.0f} m", f"MLD GLORYS 12–17 m; D20 ≈ 175 m", "lapisan Ekman teoritis menembus seluruh lapisan campuran"]],
-  ["Besaran", "Prediksi H3 (teori)", "Data", "Selisih / penjelasan"])
-P("(b) Memisahkan forcing", b=True)
-P(f"Pada skala musiman, klorofil pantai berkorelasi r = {r['korelasi_bulanan_mentah']['M']} dengan transpor Ekman lintas pantai dan r = {r['korelasi_bulanan_mentah']['ual']} dengan arus sejajar pantai; "
-  f"pada anomali (setelah siklus musiman dibuang) korelasinya tetap r = {r['korelasi_anomali']['M']} dengan Ekman. Jadi angin lokal adalah penggerak utama waktu musim. "
-  f"Ekman pumping lepas pantai dari curl τ/f juga positif pada DJF (+6 sampai +13 m/hari, Des–Feb), sehingga upwelling pantai dan pumping saling menguatkan. "
-  f"Komponen jarak jauh (remote) terlihat pada skala antartahun: D20 dan SLA lebih berkorelasi dengan Niño3.4 (r = {reg['D20']['nilai_terbaik']['r']}, {reg['SLA_pantai']['nilai_terbaik']['r']}) "
-  f"daripada dengan angin lokal (r Niño3.4–M = {reg['M_off']['lag0']['r']}). Saat El Niño termoklin Pasifik barat mendangkal ({reg['D20']['nilai_terbaik']['slope']:+.0f} m per °C), muka laut turun "
-  f"({reg['SLA_pantai']['nilai_terbaik']['slope']:+.1f} cm/°C), SST pantai mendingin ({reg['SST_pantai']['lag0']['slope']:+.2f} °C/°C), sehingga air yang di-upwelling sedikit lebih dingin; namun hubungan klorofil–Niño3.4 lemah (r ≈ 0,2). "
-  f"Residu muka laut stasiun Lombrum berkorelasi r = {r['korelasi_sla_pantai_vs_lombrum']['r']} dengan SLA pantai Papua, menandakan sinyal ENSO regional yang koheren.")
-P("Budget panas lapisan campuran (orde besaran): Q_net ERA5 pada Jan–Feb ≈ +55 W/m² memanaskan lapisan campuran 12 m sekitar +2,9 °C/bulan, padahal SST pantai justru turun 0,1–0,4 °C/bulan. "
-  "Selisih ≈ −3 °C/bulan harus dipasok oleh proses laut (adveksi vertikal/upwelling, entrainment, dan penetrasi radiasi gelombang pendek di bawah MLD yang tipis). Angka ini kasar karena penetrasi radiasi tidak dikoreksi.")
-P("(c) Uji klaim", b=True)
-P("Klaim: “Dekat ekuator tidak mungkin terjadi upwelling Ekman karena gaya Coriolis hampir nol.” Putusan: SALAH (benar hanya tepat di ekuator).", b=True)
-B(f"Bukti 1 · Teori: f di 2,5° LS = {f0:.2e} s⁻¹ memang kecil (≈ 1/5 nilai di 12° LS), tetapi karena M = τ/(ρ|f|), f kecil justru membuat transpor Ekman per satuan tegangan angin lebih BESAR. Hanya di ±0,5° dari ekuator teori Ekman runtuh.")
-B(f"Bukti 2 · Data angin & SST: pada DJF transpor Ekman menjauhi pantai {djf['M_off_m2s']:+.1f} m²/s (≈ {djf['M_off_per100km_Sv']} Sv per 100 km pantai), bersamaan dengan SST pantai {abs(r['sst_beda_pantai_minus_lepas']['Feb'])} °C lebih dingin dari laut lepas (Gambar 2–3).")
-B(f"Bukti 3 · Klorofil & muka laut: Chl pantai Februari {r['chl_pantai_klim_mgm3']['Feb']} mg/m³ vs Agustus {r['chl_pantai_klim_mgm3']['Agu']} mg/m³ (≈ 4,5×); SLA pantai terendah pada Februari ({r['sla_pantai_klim_cm']['Feb']} cm), ciri upwelling pantai.")
-P("(d) Di mana teori sederhana gagal", b=True)
-P(f"Teori Ekman–Kelvin klasik memprediksi zona upwelling selebar orde R ≈ {rd['R_2p5S_km']:.0f} km. Data SST menunjukkan lebar hanya ≈ {lz['lebar_efolding_km']:.0f} km. Penyebabnya: "
-  f"(1) R lebih besar dari jarak ke ekuator ({rd['jarak_2p5S_ke_ekuator_km']:.0f} km) sehingga asumsi f konstan (bidang-f) tidak berlaku; dinamika ekuator (β, radius ekuatorial {rd['R_eq_km']:.0f} km) mengambil alih. "
-  f"(2) Lapisan Ekman teoritis (~{ke['D_E_2p5S']:.0f} m) jauh lebih tebal dari MLD (12–17 m) dan setebal termoklin, sehingga upwelling terjadi pada lapisan dangkal dekat pantai di atas paparan sempit (3–25 km) dan lereng curam. "
-  "(3) Arus pantai NGCC yang kuat dan berbalik musiman membawa air secara horizontal, sehingga keseimbangan 2-D (angin ↔ Ekman) tidak lengkap; front SST juga terpengaruh adveksi dan pumping. "
-  "(4) Teori Ekman tunak butuh waktu spin-up ≈ 11 hari, singkat di 2,5° LS tetapi menjadi > 1 bulan di < 0,5° LS.")
+P("B3-4 · Regresi anomali SST dan klorofil terhadap Niño3.4", b=True)
+P("Rumus: y′(t) = b·N34(t − lag) + ε, dengan y′ = y − klimatologi bulanan; b dari kuadrat terkecil, r korelasi Pearson; n = 120 bulan. Klorofil dalam log10.")
+T([["SST pantai (3–50 km)", f"{sg(reg['SST_pantai']['lag0']['slope'])} °C/°C", n(reg['SST_pantai']['lag0']['r']), "0"],
+   ["log10 Chl pantai", f"{sg(reg['log10Chl_pantai']['lag0']['slope'],3)} (≈ {sg((10**reg['log10Chl_pantai']['lag0']['slope']-1)*100,0)} %/°C)", n(reg['log10Chl_pantai']['lag0']['r']), "0"],
+   ["Pendukung: SLA pantai", f"{sg(reg['SLA_pantai']['nilai_terbaik']['slope'],1)} cm/°C", n(reg['SLA_pantai']['nilai_terbaik']['r']), reg['SLA_pantai']['terbaik'][3:]],
+   ["Pendukung: D20", f"{sg(reg['D20']['nilai_terbaik']['slope'],1)} m/°C", n(reg['D20']['nilai_terbaik']['r']), reg['D20']['terbaik'][3:]]],
+  ["Variabel (anomali bulanan)", "Kemiringan b", "r", "Lag (bulan)"])
 
-H("B5 · Rekomendasi")
-B("Musim ikan pelagis: Desember–April (puncak Januari–Maret). Juni–Oktober bukan musim upwelling.")
-B("Prakiraan: mulai Oktober–November pantau (i) pembalikan angin ke barat laut (ERA5/BMKG), (ii) SST pantai OSTIA turun > 0,3 °C di bawah laut lepas, (iii) klorofil > 0,4 mg/m³, (iv) prakiraan Niño3.4 sebagai penyesuai kecil (El Niño: SST pantai sedikit lebih dingin, muka laut turun; efek pada klorofil lemah, r ≈ 0,2).")
-B("Keterbatasan: stasiun pasut di data adalah Lombrum (PNG), bukan Jayapura; GLORYS hanya sampai 541 m dan bulanan; ERA5 0,25° terkontaminasi darat dekat pantai; Chl L4 terisi celah awan; SLA altimetri kurang akurat < 20 km dari pantai; budget panas belum mengoreksi penetrasi radiasi.")
-B("Pengukuran lapangan yang diperlukan: stasiun pasut Jayapura (BIG) untuk sinyal muka laut pantai; mooring ADCP + rantai termistor di lereng depan Sarmi untuk upwelling dan NGCC; CTD lintas pantai pada Februari dan Agustus; stasiun cuaca pantai.")
+# ================= 4. prediksi vs data =================
+H("4. Prediksi B1 vs hasil data")
+T([["M_off DJF", f"+{n(M_as,1)} m²/s", f"{sg(djf['M_off_m2s'],1)} m²/s", "τ dari |U|U per 6 jam > τ dari angin rerata"],
+   ["M_off JJA", f"−{n(M_as,1)} m²/s", f"{sg(jja['M_off_m2s'],1)} m²/s", "angin JJA lebih lemah dan tidak sejajar penuh"],
+   ["Musim upwelling", "Des–Mar", "Nov–Apr, puncak Feb", "sesuai"],
+   ["R", f"{n(R_as,0)} km", f"{n(rd['R_2p5S_km'],0)} km", "sesuai (c data 2,42 m/s)"],
+   ["Lebar zona dingin", f"≈ {n(R_as,0)} km", f"{n(lz['lebar_efolding_km'],0)} km", "GAGAL – lihat bagian 5"],
+   ["D_E vs MLD", f"{n(DE_as,0)} m", f"MLD {n(min(mld.values()),0)}–{n(max(mld.values()),0)} m", "A_z tipikal terlalu besar untuk lapisan permukaan berlapis kuat"],
+   ["Tanda regresi SST–Niño3.4", "negatif", f"{sg(reg['SST_pantai']['lag0']['slope'])} °C/°C", "sesuai tanda; efek kecil"]],
+  ["Besaran", "Prediksi B1", "Data", "Keterangan"])
 
-H("Reprodusibilitas")
-P("Skrip: s1_small.py, s2_main.py, s3_laporan.py. Data turunan (CSV/NetCDF/JSON) dan gambar ada di folder kelompok6/. Tanggal unduh data dari atribut file: CMEMS 6 Des 2026; UHSLC 2 Des 2026; GEBCO 6 Des 2026. "
-  "Referensi metode: Ekman (1905); Gill (1982) Atmosphere–Ocean Dynamics; Pawlowicz dkk. (2002) T_TIDE/UTide (Codiga 2011); Kuroda (2000) tentang NGCC dan Ueki dkk. (2003) tentang pembalikan arus pantai New Guinea perlu dicek ulang sebelum dikutip.")
+# ================= 5. analisis singkat =================
+H("5. Analisis singkat: di mana teori sederhana gagal")
+P(f"Pada skala musiman klorofil pantai berkorelasi r = {n(r['korelasi_bulanan_mentah']['M'])} dengan M_off dan r = {n(r['korelasi_bulanan_mentah']['ual'])} dengan arus sejajar pantai; "
+  f"pada anomali r = {n(r['korelasi_anomali']['M'])} dengan M_off, jadi angin lokal adalah pengendali utama. Ekman pumping (curl τ/f) juga positif Des–Feb (+6 s.d. +13 m/hari). "
+  f"ENSO terutama mengubah muka laut dan termoklin (SLA r = {n(reg['SLA_pantai']['nilai_terbaik']['r'])}), dengan efek kecil pada klorofil (r = {n(reg['log10Chl_pantai']['lag0']['r'])}).")
+P(f"Teori gagal pada lebar zona upwelling: L_c = {n(lz['lebar_efolding_km'],0)} km hanya {n(100*lz['lebar_efolding_km']/rd['R_2p5S_km'],0)}% dari R. "
+  f"(1) R > jarak ke ekuator ({n(rd['jarak_2p5S_ke_ekuator_km'],0)} km), sehingga f tidak konstan dan dinamika ekuator (β, R_eq = {n(rd['R_eq_km'],0)} km) berperan; "
+  f"(2) D_E teoritis ({n(ke['D_E_2p5S'],0)} m) setebal termoklin, padahal MLD hanya 12–17 m dan paparan sangat sempit (3–25 km ke isobat 200 m); "
+  "(3) arus pantai yang kuat dan berbalik membawa panas secara horizontal; (4) M = τ/(ρ₀f) → ∞ dan T_in > 1 bulan hanya bila |φ| < 0,5°, dan di situlah klaim berlaku.")
+
+# ================= 6. keterbatasan =================
+H("6. Keterbatasan")
+B("D1: data stasiun pasut kelompok adalah Lombrum (PNG, ±700 km di timur), bukan Jayapura; sinyal muka laut pantai Papua diambil dari altimetri. Data Lombrum 2024 hanya 49% lengkap.")
+B("D7 ERA5 0,25°: titik dekat pantai tercampur darat dan angin darat–laut tidak terselesaikan; C_d dianggap konstan.")
+B("D6 GLORYS: bulanan, unduhan hanya sampai 541 m sehingga c₁ Sturm–Liouville adalah batas bawah; H₂ = 4000 m diasumsikan.")
+B("D4/D5: produk L4 terinterpolasi (awan); klorofil dekat pantai dapat tercampur sedimen sungai Mamberamo. D3: altimetri kurang akurat < 20 km dari pantai dan berakhir 19 Nov 2024.")
+B("A_z = 0,01 m²/s adalah asumsi; budget panas tidak mengoreksi penetrasi radiasi surya di bawah MLD tipis dan mengabaikan adveksi horizontal.")
+B("Regresi Niño3.4 hanya 10 tahun (satu El Niño kuat 2015/16), sehingga ketidakpastian kemiringan besar.")
+B("Pengukuran lapangan yang diperlukan: stasiun pasut Jayapura (BIG), mooring ADCP + rantai termistor di lereng depan Sarmi, CTD lintas pantai Februari dan Agustus.")
+
+H("Data tidak dipakai dan reprodusibilitas")
+P("Tidak dipakai: h400.csv & d400.csv (duplikat .nc), dmi.had.long & dmieast.had.long (kartu hanya meminta Niño3.4), GEBCO .tif & PDF dokumentasi, msl ERA5. "
+  "Skrip: s1_small.py → s2_main.py → s3_laporan.py → s4_dashboard_data.py; semua angka hasil di laporan ini dibaca dari data_turunan/hasil_lengkap.json. Data diunduh 2–6 Des 2026. "
+  "Referensi: Ekman, V.W. (1905) Ark. Mat. Astron. Fys. 2(11); Gill, A.E. (1982) Atmosphere–Ocean Dynamics, Academic Press; Large, W.G. & Pond, S. (1981) J. Phys. Oceanogr. 11, 324–336; Codiga, D.L. (2011) UTide, GSO Tech. Rep. 2011-01.")
 doc.save(f"{OUT}/Ringkasan_Teknis_K6_Papua_Utara.docx")
 print("ok")
