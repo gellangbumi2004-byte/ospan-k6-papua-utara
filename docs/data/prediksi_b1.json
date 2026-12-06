@@ -1,0 +1,15 @@
+{
+  "catatan": "Prediksi B1 (proposal H3) dihitung dari teori dengan masukan asumsi sebelum data diolah. Nilai ini dikunci dan TIDAK dibaca dari data.",
+  "asumsi": {"U10_ms": 4.0, "tau_Nm2": 0.025, "c_ms": 2.5, "Az_m2s": 0.01, "lat_deg": -2.5, "lebar_pita_km": 30},
+  "baris": [
+    {"key": "f", "besaran": "Parameter Coriolis f di 2,5° LS", "prediksi": -6.36e-6, "satuan": "s⁻¹"},
+    {"key": "M_djf", "besaran": "Transpor Ekman lintas pantai musim barat (DJF)", "prediksi": 3.8, "satuan": "m²/s"},
+    {"key": "M_jja", "besaran": "Transpor Ekman lintas pantai musim timur (JJA)", "prediksi": -3.8, "satuan": "m²/s"},
+    {"key": "musim", "besaran": "Bulan transpor menjauhi pantai", "prediksi": "Des–Mar (angin dari barat laut)", "satuan": ""},
+    {"key": "R", "besaran": "Radius deformasi baroklinik R di 2,5° LS", "prediksi": 390, "satuan": "km"},
+    {"key": "lebar", "besaran": "Lebar zona dingin pantai", "prediksi": 390, "satuan": "km"},
+    {"key": "DE", "besaran": "Kedalaman Ekman D_E", "prediksi": 176, "satuan": "m"},
+    {"key": "arus", "besaran": "Arah arus pantai musim barat", "prediksi": "ke tenggara (searah angin)", "satuan": ""},
+    {"key": "nino_sst", "besaran": "Tanda regresi SST pantai thd Niño3.4", "prediksi": "negatif (termoklin dangkal saat El Niño)", "satuan": ""}
+  ]
+}

@@ -1,0 +1,643 @@
+{
+ "tide_station": {
+  "name": "Lombrum",
+  "lat": -2.0367000102996826,
+  "lon": 147.375,
+  "completeness_pct": 89.3,
+  "spikes_removed": 0
+ },
+ "tide_constituents": {
+  "K1": {
+   "amp_m": 0.232,
+   "phase_deg": 61.5
+  },
+  "O1": {
+   "amp_m": 0.1465,
+   "phase_deg": 47.8
+  },
+  "M2": {
+   "amp_m": 0.0989,
+   "phase_deg": 284.0
+  },
+  "P1": {
+   "amp_m": 0.0727,
+   "phase_deg": 61.7
+  },
+  "S2": {
+   "amp_m": 0.0471,
+   "phase_deg": 155.3
+  },
+  "N2": {
+   "amp_m": 0.0384,
+   "phase_deg": 249.5
+  },
+  "Q1": {
+   "amp_m": 0.0271,
+   "phase_deg": 37.8
+  },
+  "SSA": {
+   "amp_m": 0.0227,
+   "phase_deg": 53.9
+  },
+  "SA": {
+   "amp_m": 0.015,
+   "phase_deg": 22.8
+  },
+  "K2": {
+   "amp_m": 0.0141,
+   "phase_deg": 141.3
+  },
+  "MF": {
+   "amp_m": 0.0126,
+   "phase_deg": 26.5
+  },
+  "MM": {
+   "amp_m": 0.0096,
+   "phase_deg": 359.9
+  }
+ },
+ "formzahl": 2.59,
+ "residual_monthly_clim_cm": {
+  "1": 0.0,
+  "2": -0.1,
+  "3": 1.0,
+  "4": -0.1,
+  "5": -0.5,
+  "6": 0.3,
+  "7": 0.8,
+  "8": -1.0,
+  "9": -0.6,
+  "10": 0.6,
+  "11": 0.4,
+  "12": 0.1
+ },
+ "chl_box_monthly_clim_mgm3": {
+  "1": 0.464,
+  "2": 0.535,
+  "3": 0.427,
+  "4": 0.302,
+  "5": 0.29,
+  "6": 0.221,
+  "7": 0.186,
+  "8": 0.149,
+  "9": 0.149,
+  "10": 0.162,
+  "11": 0.234,
+  "12": 0.35
+ },
+ "chl_vs_nino_box": {
+  "slope_log10_per_C": 0.029,
+  "pct_per_C": 6.9,
+  "r": 0.24,
+  "n": 120
+ },
+ "coast_fit": {
+  "slope_dlat_dlon": -0.37,
+  "angle_from_east_deg": -20.3,
+  "note": "pantai Sarmi\u2013Jayapura: garis rata-rata dari GEBCO, laut di utara-timur laut"
+ },
+ "shelf_width_km_to_200m": [
+  [
+   138.5,
+   25.4
+  ],
+  [
+   138.75,
+   10.2
+  ],
+  [
+   139.0,
+   9.3
+  ],
+  [
+   139.25,
+   2.8
+  ],
+  [
+   139.5,
+   5.5
+  ],
+  [
+   139.75,
+   4.2
+  ],
+  [
+   140.0,
+   4.6
+  ],
+  [
+   140.25,
+   6.5
+  ],
+  [
+   140.5,
+   2.8
+  ],
+  [
+   140.75,
+   11.1
+  ]
+ ],
+ "konstanta": {
+  "f_2p5S": -6.361538692135333e-06,
+  "beta": 2.28697521161421e-11,
+  "rho_w": 1025.0,
+  "rho_a": 1.22,
+  "Cd": 0.0013
+ },
+ "sumbu_pantai": {
+  "along_unit": [
+   0.938,
+   -0.347
+  ],
+  "offshore_unit": [
+   0.347,
+   0.938
+  ],
+  "along_bearing_deg": 110.3,
+  "offshore_bearing_deg": 20.3
+ },
+ "era5_titik_pantai": 31,
+ "ekman_bulanan_klim": {
+  "Jan": {
+   "u10": 3.069999933242798,
+   "v10": -1.690000057220459,
+   "tau_along_Nm2": 0.03579999879002571,
+   "M_off_m2s": 5.489999771118164,
+   "per_100km_Sv": 0.550000011920929
+  },
+  "Feb": {
+   "u10": 3.9200000762939453,
+   "v10": -1.899999976158142,
+   "tau_along_Nm2": 0.04390000179409981,
+   "M_off_m2s": 6.730000019073486,
+   "per_100km_Sv": 0.6700000166893005
+  },
+  "Mar": {
+   "u10": 3.180000066757202,
+   "v10": -1.7000000476837158,
+   "tau_along_Nm2": 0.03790000081062317,
+   "M_off_m2s": 5.820000171661377,
+   "per_100km_Sv": 0.5799999833106995
+  },
+  "Apr": {
+   "u10": 1.8300000429153442,
+   "v10": -0.8999999761581421,
+   "tau_along_Nm2": 0.019899999722838402,
+   "M_off_m2s": 3.049999952316284,
+   "per_100km_Sv": 0.30000001192092896
+  },
+  "Mei": {
+   "u10": -0.5299999713897705,
+   "v10": -0.17000000178813934,
+   "tau_along_Nm2": -0.002199999988079071,
+   "M_off_m2s": -0.3400000035762787,
+   "per_100km_Sv": -0.029999999329447746
+  },
+  "Jun": {
+   "u10": -2.700000047683716,
+   "v10": 0.3400000035762787,
+   "tau_along_Nm2": -0.021800000220537186,
+   "M_off_m2s": -3.3399999141693115,
+   "per_100km_Sv": -0.33000001311302185
+  },
+  "Jul": {
+   "u10": -2.369999885559082,
+   "v10": 0.3400000035762787,
+   "tau_along_Nm2": -0.019500000402331352,
+   "M_off_m2s": -2.990000009536743,
+   "per_100km_Sv": -0.30000001192092896
+  },
+  "Agu": {
+   "u10": -2.890000104904175,
+   "v10": 0.3700000047683716,
+   "tau_along_Nm2": -0.023099999874830246,
+   "M_off_m2s": -3.5399999618530273,
+   "per_100km_Sv": -0.3499999940395355
+  },
+  "Sep": {
+   "u10": -2.5999999046325684,
+   "v10": 0.23999999463558197,
+   "tau_along_Nm2": -0.0210999995470047,
+   "M_off_m2s": -3.2300000190734863,
+   "per_100km_Sv": -0.3199999928474426
+  },
+  "Okt": {
+   "u10": -1.7400000095367432,
+   "v10": 0.05999999865889549,
+   "tau_along_Nm2": -0.013000000268220901,
+   "M_off_m2s": -1.9900000095367432,
+   "per_100km_Sv": -0.20000000298023224
+  },
+  "Nov": {
+   "u10": 0.8600000143051147,
+   "v10": -0.6700000166893005,
+   "tau_along_Nm2": 0.010200000368058681,
+   "M_off_m2s": 1.559999942779541,
+   "per_100km_Sv": 0.1599999964237213
+  },
+  "Des": {
+   "u10": 3.569999933242798,
+   "v10": -1.409999966621399,
+   "tau_along_Nm2": 0.03830000013113022,
+   "M_off_m2s": 5.880000114440918,
+   "per_100km_Sv": 0.5899999737739563
+  }
+ },
+ "ekman_musim": {
+  "DJF (monsun barat laut)": {
+   "wind_speed_ms": 3.89,
+   "wind_from_deg": 295.0,
+   "tau_along": 0.0393,
+   "M_off_m2s": 6.03,
+   "M_off_per100km_Sv": 0.6,
+   "w_coastal_m_per_day_30km": 17.38
+  },
+  "MAM (peralihan I)": {
+   "wind_speed_ms": 1.75,
+   "wind_from_deg": 302.0,
+   "tau_along": 0.0185,
+   "M_off_m2s": 2.84,
+   "M_off_per100km_Sv": 0.28,
+   "w_coastal_m_per_day_30km": 8.18
+  },
+  "JJA (monsun tenggara)": {
+   "wind_speed_ms": 2.67,
+   "wind_from_deg": 97.0,
+   "tau_along": -0.0214,
+   "M_off_m2s": -3.29,
+   "M_off_per100km_Sv": -0.33,
+   "w_coastal_m_per_day_30km": -9.47
+  },
+  "SON (peralihan II)": {
+   "wind_speed_ms": 1.16,
+   "wind_from_deg": 84.0,
+   "tau_along": -0.008,
+   "M_off_m2s": -1.22,
+   "M_off_per100km_Sv": -0.12,
+   "w_coastal_m_per_day_30km": -3.51
+  }
+ },
+ "wE_lepas_pantai_m_per_hari": {
+  "Jan": 6.33,
+  "Feb": 9.15,
+  "Mar": 7.93,
+  "Apr": 6.63,
+  "Mei": 0.41,
+  "Jun": -5.27,
+  "Jul": -6.69,
+  "Agu": -8.48,
+  "Sep": -7.23,
+  "Okt": -3.54,
+  "Nov": 4.48,
+  "Des": 12.92
+ },
+ "kedalaman_ekman_m": {
+  "Az": 0.01,
+  "D_E_2p5S": 176.0,
+  "D_E_1S": 278.0,
+  "D_E_0p5S": 394.0,
+  "spinup_inertial_days_2p5S": 11.4
+ },
+ "sst_klim_pantai_C": {
+  "Jan": 29.16,
+  "Feb": 28.8,
+  "Mar": 28.97,
+  "Apr": 29.42,
+  "Mei": 29.88,
+  "Jun": 29.78,
+  "Jul": 29.49,
+  "Agu": 29.46,
+  "Sep": 29.61,
+  "Okt": 29.85,
+  "Nov": 29.91,
+  "Des": 29.52
+ },
+ "sst_klim_lepas_C": {
+  "Jan": 29.68,
+  "Feb": 29.39,
+  "Mar": 29.49,
+  "Apr": 29.88,
+  "Mei": 30.01,
+  "Jun": 30.03,
+  "Jul": 29.86,
+  "Agu": 29.83,
+  "Sep": 29.9,
+  "Okt": 30.1,
+  "Nov": 30.18,
+  "Des": 29.92
+ },
+ "sst_beda_pantai_minus_lepas": {
+  "Jan": -0.52,
+  "Feb": -0.59,
+  "Mar": -0.52,
+  "Apr": -0.46,
+  "Mei": -0.14,
+  "Jun": -0.26,
+  "Jul": -0.37,
+  "Agu": -0.37,
+  "Sep": -0.29,
+  "Okt": -0.25,
+  "Nov": -0.27,
+  "Des": -0.4
+ },
+ "lebar_zona_dingin": {
+  "bulan": "Feb",
+  "SST_pantai_minus_ref_C": -0.84,
+  "lebar_efolding_km": 85.0,
+  "metode": "profil SST klimatologi bulan dengan kontras pantai\u2013lepas terbesar; ref = rerata 230\u2013300 km"
+ },
+ "arus_pantai_glorys_0_50m": {
+  "Jan": {
+   "along_ms": 0.141,
+   "arah": "ke tenggara (ESE, menuju Jayapura)"
+  },
+  "Feb": {
+   "along_ms": 0.308,
+   "arah": "ke tenggara (ESE, menuju Jayapura)"
+  },
+  "Mar": {
+   "along_ms": 0.18,
+   "arah": "ke tenggara (ESE, menuju Jayapura)"
+  },
+  "Apr": {
+   "along_ms": -0.093,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Mei": {
+   "along_ms": -0.483,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Jun": {
+   "along_ms": -0.674,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Jul": {
+   "along_ms": -0.575,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Agu": {
+   "along_ms": -0.6,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Sep": {
+   "along_ms": -0.611,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Okt": {
+   "along_ms": -0.448,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Nov": {
+   "along_ms": -0.229,
+   "arah": "ke barat laut (WNW, menuju Sarmi)"
+  },
+  "Des": {
+   "along_ms": 0.066,
+   "arah": "ke tenggara (ESE, menuju Jayapura)"
+  }
+ },
+ "arus_pantai_musim": {
+  "DJF (monsun barat laut)": 0.172,
+  "MAM (peralihan I)": -0.132,
+  "JJA (monsun tenggara)": -0.616,
+  "SON (peralihan II)": -0.429
+ },
+ "mld_klim_m": {
+  "Jan": 12.6,
+  "Feb": 12.3,
+  "Mar": 13.0,
+  "Apr": 12.2,
+  "Mei": 12.6,
+  "Jun": 15.2,
+  "Jul": 15.3,
+  "Agu": 15.5,
+  "Sep": 17.2,
+  "Okt": 16.4,
+  "Nov": 15.0,
+  "Des": 12.4
+ },
+ "d20_klim_m": {
+  "Jan": 173.9,
+  "Feb": 178.2,
+  "Mar": 180.1,
+  "Apr": 182.6,
+  "Mei": 181.6,
+  "Jun": 178.3,
+  "Jul": 173.6,
+  "Agu": 169.9,
+  "Sep": 169.7,
+  "Okt": 173.0,
+  "Nov": 175.0,
+  "Des": 173.3
+ },
+ "gelombang_internal": {
+  "N2_max_s2": 0.00028913471686815276,
+  "z_N2max_m": 99.0,
+  "c1_SL_541m_ms": 1.89,
+  "H1_D20_m": 175.8,
+  "gprime": 0.0347,
+  "c_2lapis_ms": 2.42
+ },
+ "radius_deformasi": {
+  "c_dipakai_ms": 2.42,
+  "R_2p5S_km": 380.0,
+  "R_eq_km": 325.0,
+  "jarak_2p5S_ke_ekuator_km": 278.0,
+  "R_c1SL_km": 297.0
+ },
+ "sla_pantai_klim_cm": {
+  "Jan": -3.9,
+  "Feb": -5.3,
+  "Mar": -3.1,
+  "Apr": -0.6,
+  "Mei": 2.2,
+  "Jun": 2.6,
+  "Jul": 1.5,
+  "Agu": 0.3,
+  "Sep": 1.2,
+  "Okt": 3.9,
+  "Nov": 2.9,
+  "Des": -1.8
+ },
+ "korelasi_sla_pantai_vs_lombrum": {
+  "r": 0.76,
+  "n": 113
+ },
+ "regresi_nino": {
+  "SST_pantai": {
+   "satuan": "\u00b0C per \u00b0C Ni\u00f1o3.4",
+   "lag0": {
+    "slope": -0.1888,
+    "r": -0.61,
+    "n": 120
+   },
+   "terbaik": "lag0",
+   "nilai_terbaik": {
+    "slope": -0.1888,
+    "r": -0.61,
+    "n": 120
+   }
+  },
+  "SLA_pantai": {
+   "satuan": "cm per \u00b0C Ni\u00f1o3.4",
+   "lag0": {
+    "slope": -6.4539,
+    "r": -0.82,
+    "n": 118
+   },
+   "terbaik": "lag2",
+   "nilai_terbaik": {
+    "slope": -6.617,
+    "r": -0.85,
+    "n": 116
+   }
+  },
+  "D20": {
+   "satuan": "m per \u00b0C Ni\u00f1o3.4",
+   "lag0": {
+    "slope": -9.9946,
+    "r": -0.62,
+    "n": 120
+   },
+   "terbaik": "lag4",
+   "nilai_terbaik": {
+    "slope": -11.5638,
+    "r": -0.73,
+    "n": 116
+   }
+  },
+  "M_off": {
+   "satuan": "m2/s per \u00b0C Ni\u00f1o3.4",
+   "lag0": {
+    "slope": 0.577,
+    "r": 0.25,
+    "n": 120
+   },
+   "terbaik": "lag0",
+   "nilai_terbaik": {
+    "slope": 0.577,
+    "r": 0.25,
+    "n": 120
+   }
+  },
+  "log10Chl_pantai": {
+   "satuan": "log10(mg/m3) per \u00b0C Ni\u00f1o3.4",
+   "lag0": {
+    "slope": 0.0297,
+    "r": 0.23,
+    "n": 120
+   },
+   "terbaik": "lag0",
+   "nilai_terbaik": {
+    "slope": 0.0297,
+    "r": 0.23,
+    "n": 120
+   }
+  }
+ },
+ "chl_pantai_klim_mgm3": {
+  "Jan": 0.623,
+  "Feb": 0.759,
+  "Mar": 0.598,
+  "Apr": 0.398,
+  "Mei": 0.356,
+  "Jun": 0.255,
+  "Jul": 0.215,
+  "Agu": 0.168,
+  "Sep": 0.178,
+  "Okt": 0.195,
+  "Nov": 0.297,
+  "Des": 0.476
+ },
+ "korelasi_bulanan_mentah": {
+  "chl": 1.0,
+  "M": 0.87,
+  "sst": -0.63,
+  "d20": 0.01,
+  "ual": 0.83
+ },
+ "korelasi_anomali": {
+  "chl": 1.0,
+  "M": 0.61,
+  "sst": -0.52,
+  "d20": -0.26,
+  "ual": 0.45
+ },
+ "Qnet_klim_Wm2": {
+  "Jan": 57.0,
+  "Feb": 55.0,
+  "Mar": 59.0,
+  "Apr": 61.0,
+  "Mei": 49.0,
+  "Jun": 13.0,
+  "Jul": 19.0,
+  "Agu": 45.0,
+  "Sep": 61.0,
+  "Okt": 67.0,
+  "Nov": 58.0,
+  "Des": 33.0
+ },
+ "budget_panas_C_per_bulan": {
+  "Jan": {
+   "Qnet": 2.89,
+   "dSST_dt": -0.36,
+   "residu_laut": -3.25
+  },
+  "Feb": {
+   "Qnet": 2.84,
+   "dSST_dt": -0.09,
+   "residu_laut": -2.93
+  },
+  "Mar": {
+   "Qnet": 2.88,
+   "dSST_dt": 0.31,
+   "residu_laut": -2.57
+  },
+  "Apr": {
+   "Qnet": 3.15,
+   "dSST_dt": 0.45,
+   "residu_laut": -2.7
+  },
+  "Mei": {
+   "Qnet": 2.44,
+   "dSST_dt": 0.18,
+   "residu_laut": -2.26
+  },
+  "Jun": {
+   "Qnet": 0.56,
+   "dSST_dt": -0.19,
+   "residu_laut": -0.75
+  },
+  "Jul": {
+   "Qnet": 0.78,
+   "dSST_dt": -0.16,
+   "residu_laut": -0.94
+  },
+  "Agu": {
+   "Qnet": 1.83,
+   "dSST_dt": 0.06,
+   "residu_laut": -1.76
+  },
+  "Sep": {
+   "Qnet": 2.26,
+   "dSST_dt": 0.2,
+   "residu_laut": -2.07
+  },
+  "Okt": {
+   "Qnet": 2.6,
+   "dSST_dt": 0.15,
+   "residu_laut": -2.45
+  },
+  "Nov": {
+   "Qnet": 2.45,
+   "dSST_dt": -0.17,
+   "residu_laut": -2.61
+  },
+  "Des": {
+   "Qnet": 1.68,
+   "dSST_dt": -0.37,
+   "residu_laut": -2.05
+  }
+ }
+}

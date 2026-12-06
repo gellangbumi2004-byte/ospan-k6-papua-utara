@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantai utara Papua – Upwelling dekat ekuator?</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="lib/leaflet.js"></script>
+<script src="lib/plotly.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="kicker">OSPAN · KELOMPOK 6 · PANTAI UTARA PAPUA (SARMI–JAYAPURA) · 2015–2024</div>
+  <h1>Pantai utara Papua: upwelling dekat ekuator?</h1>
+  <nav id="tabs">
+    <button data-tab="ringkasan" class="active">1 · Ringkasan</button>
+    <button data-tab="peta">2 · Peta</button>
+    <button data-tab="stasiun">3 · Stasiun &amp; deret waktu</button>
+    <button data-tab="prediksi">4 · Prediksi vs hasil</button>
+    <button data-tab="klaim">5 · Uji klaim</button>
+    <button data-tab="kalkulator">6 · Bagaimana jika</button>
+    <button data-tab="skenario">7 · Skenario H8</button>
+    <button data-tab="metode">8 · Metode &amp; data</button>
+  </nav>
+</header>
+<main>
+  <section id="ringkasan" class="tab active">
+    <div class="grid2">
+      <div id="sum-text" class="prose"></div>
+      <div><div id="sum-kpi" class="kpis"></div><div id="sum-chart" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section id="peta" class="tab">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="panel">
+        <label>Lapisan <select id="layer"></select></label>
+        <div id="timebox"><span id="tlabel"></span><input type="range" id="tslider" min="0" max="11" value="1"><button id="play">▶</button></div>
+        <label><input type="checkbox" id="showwind" checked> Panah angin ERA5</label>
+        <label><input type="checkbox" id="showcur"> Panah arus GLORYS 0–50 m</label>
+        <img id="legend" alt="legenda">
+        <p id="layerinfo" class="small"></p>
+        <p id="cursor" class="small mono"></p>
+      </div>
+    </div>
+    <h2>Profil SST lintas pantai dan radius deformasi (B3)</h2>
+    <div class="grid2"><div id="xprof" class="chart"></div><div id="xprof-note" class="prose small"></div></div>
+  </section>
+
+  <section id="stasiun" class="tab">
+    <div class="grid2">
+      <div><div id="map2"></div><p class="small">Klik titik analisis di peta untuk melihat deret waktunya. Belah ketupat jingga = stasiun pasut (di luar peta kasus).</p></div>
+      <div id="stview"><div id="ptchart" class="chart"></div></div>
+    </div>
+    <h2>Deret waktu pita pantai (3–60 km) 2015–2024</h2>
+    <div id="coastts" class="chart tall"></div>
+    <h2>Siklus musiman gabungan</h2>
+    <div id="seasonal" class="chart tall"></div>
+    <h2>Lag-korelasi anomali terhadap Niño3.4</h2>
+    <div id="lagcorr" class="chart"></div>
+    <h2>Stasiun pasut</h2>
+    <div id="st-note" class="prose small"></div>
+    <div class="grid2"><div id="st-hourly" class="chart"></div><div id="st-spec" class="chart"></div></div>
+    <div class="grid2"><div id="st-daily" class="chart"></div><div id="st-cons"></div></div>
+  </section>
+
+  <section id="prediksi" class="tab">
+    <p class="prose">Prediksi B1 dikunci di <code>data/prediksi_b1.json</code> sebelum data diolah. Nilai data dibaca dari <code>data/dashboard.json</code> yang dibuat oleh <code>scripts/s2_main.py</code> dan <code>scripts/s4_dashboard_data.py</code>.</p>
+    <div id="predtable"></div>
+    <h2>Di mana teori sederhana gagal (B4d)</h2>
+    <div id="gagal" class="prose"></div>
+    <h2>Budget panas lapisan campuran (orde besaran)</h2>
+    <div class="grid2"><div id="budget" class="chart"></div><div id="budget-note" class="prose small"></div></div>
+  </section>
+
+  <section id="klaim" class="tab">
+    <blockquote>“Dekat ekuator tidak mungkin terjadi upwelling Ekman karena gaya Coriolis hampir nol.”</blockquote>
+    <div id="verdict"></div>
+    <div id="evidence" class="cards"></div>
+    <div id="klaim-chart" class="chart"></div>
+  </section>
+
+  <section id="kalkulator" class="tab">
+    <div class="grid2">
+      <div id="calc-in" class="calc"></div>
+      <div><div id="calc-out" class="kpis"></div><div id="calc-chart" class="chart"></div></div>
+    </div>
+    <p class="small">Nilai bawaan diambil dari data lokasi (angin rata-rata DJF ERA5, orientasi pantai GEBCO, D20 dan g′ GLORYS).</p>
+  </section>
+
+  <section id="skenario" class="tab"><div id="sken" class="prose"></div><div id="sken-chart" class="chart"></div></section>
+
+  <section id="metode" class="tab"><div id="met" class="prose"></div></section>
+</main>
+<footer>Data: CMEMS, ECMWF ERA5, UHSLC, GEBCO, NOAA PSL. Dibuat otomatis dari <span id="gen"></span>.</footer>
+<script src="app.js"></script>
+</body>
+</html>

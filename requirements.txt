@@ -1,0 +1,10 @@
+numpy
+pandas
+xarray
+netCDF4
+cfgrib
+eccodes
+scipy
+matplotlib
+utide
+python-docx
