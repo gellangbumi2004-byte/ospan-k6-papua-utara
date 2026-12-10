@@ -62,6 +62,7 @@ Data mentah tidak disimpan di repositori karena ukurannya besar. ID produk, doma
 
 ```
 pip install -r requirements.txt
+playwright install chromium   # hanya untuk langkah 6 dan 9
 ```
 
 1. Siapkan data mentah:
