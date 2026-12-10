@@ -329,16 +329,15 @@ function renderMetode() {
   <li>Budget panas tidak mengoreksi penetrasi radiasi surya dan mengabaikan adveksi horizontal.</li></ul>
   <h2>Repositori dan reprodusibilitas</h2>
   <p>Skrip: <code>scripts/s1_small.py</code> (pasut, Chl, Niño3.4, GEBCO) → <code>scripts/s2_main.py</code> (ERA5, OSTIA, GLORYS, SLA) → <code>scripts/s4_dashboard_data.py</code> (berkas dashboard). Data mentah tidak disimpan di repositori (ukuran); ID produk dan domain di atas cukup untuk mengunduh ulang.</p>
-  <p>Dokumen: <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara/blob/main/laporan/Ringkasan_Teknis_K6_Papua_Utara.pdf" target="_blank">Ringkasan teknis (PDF)</a> · <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara/blob/main/laporan/Panduan_Membaca_Dashboard_K6.pdf" target="_blank">Panduan membaca dashboard (PDF)</a> · <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara/blob/main/laporan/Penjelasan_Angka_Peta_Grafik_Dashboard_K6.pdf" target="_blank">Penjelasan angka, peta, dan grafik (PDF)</a> · <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara" target="_blank">Repositori</a></p>
   <h2>Anggota dan pembagian kerja</h2><table><tr><th>No.</th><th>Nama</th><th>NIM</th><th>Tugas</th></tr>
   ${ANGGOTA.map(([nm, nim, tg], i) => `<tr><td>${i + 1}</td><td>${nm}</td><td>${nim}</td><td>${tg}</td></tr>`).join("")}</table>`;
 }
 const ANGGOTA = [
   ["Raditya Ramadhan", "12923009", "Unduh dan kendali mutu semua data; pasut Lombrum (D1): UTide, residu, spektrum; batimetri GEBCO (D8) dan garis pantai"],
-  ["Yusuf Ahmad Rayhan", "12924018", "Angin ERA5 (D7): tegangan angin, transpor Ekman, Ekman pumping, budget panas; prediksi B1; tab 6 Bagaimana jika"],
-  ["Manuel Partogi Siagian", "12924037", "SST OSTIA (D4) dan klorofil (D5): klimatologi, kontras pantai–lepas, lebar zona dingin; tab 2 Peta"],
+  ["Yusuf Ahmad Rayhan", "12924018", "Angin ERA5 (D7): tegangan angin, transpor Ekman, Ekman pumping, budget panas; prediksi B1; analisis sensitivitas \"bagaimana jika\""],
+  ["Manuel Partogi Siagian", "12924037", "SST OSTIA (D4) dan klorofil (D5): klimatologi, kontras pantai–lepas, lebar zona dingin"],
   ["Gellang Shaka Bumi", "12924047", "GLORYS (D6): arus pantai, MLD, D20, N², radius deformasi R; integrasi dashboard dan GitHub; ringkasan teknis"],
-  ["Keenandyo Adelghassan Xavier", "12924053", "Muka laut DUACS (D3) dan Niño3.4 (D10): regresi dan lag-korelasi; tab 5 Uji klaim; tab 7 Skenario H8"]];
+  ["Keenandyo Adelghassan Xavier", "12924053", "Muka laut DUACS (D3) dan Niño3.4 (D10): regresi dan lag-korelasi; uji klaim Coriolis; skenario H8"]];
 
 const RENDER = {ringkasan: renderRingkasan, peta: renderPeta, stasiun: renderStasiun, prediksi: renderPrediksi,
                 klaim: renderKlaim, kalkulator: renderKalkulator, skenario: renderSkenario, metode: renderMetode};

@@ -10,10 +10,10 @@ Klaim yang diuji: *"Dekat ekuator tidak mungkin terjadi upwelling Ekman karena C
 | No. | Nama | NIM | Tugas |
 |---|---|---|---|
 | 1 | Raditya Ramadhan | 12923009 | Unduh dan kendali mutu semua data; pasut Lombrum (D1); batimetri GEBCO (D8) dan garis pantai |
-| 2 | Yusuf Ahmad Rayhan | 12924018 | Angin ERA5 (D7): transpor Ekman, Ekman pumping, budget panas; prediksi B1; tab 6 |
-| 3 | Manuel Partogi Siagian | 12924037 | SST OSTIA (D4) dan klorofil (D5); lebar zona dingin; tab 2 Peta |
+| 2 | Yusuf Ahmad Rayhan | 12924018 | Angin ERA5 (D7): transpor Ekman, Ekman pumping, budget panas; prediksi B1; analisis sensitivitas "bagaimana jika" |
+| 3 | Manuel Partogi Siagian | 12924037 | SST OSTIA (D4) dan klorofil (D5); lebar zona dingin |
 | 4 | Gellang Shaka Bumi | 12924047 | GLORYS (D6): arus pantai, MLD, D20, N², R; integrasi dashboard dan GitHub; ringkasan teknis |
-| 5 | Keenandyo Adelghassan Xavier | 12924053 | Muka laut DUACS (D3) dan Niño3.4 (D10): regresi, lag-korelasi; tab 5 Uji klaim; tab 7 Skenario |
+| 5 | Keenandyo Adelghassan Xavier | 12924053 | Muka laut DUACS (D3) dan Niño3.4 (D10): regresi, lag-korelasi; uji klaim Coriolis; skenario H8 |
 
 ## Hasil utama
 
@@ -27,9 +27,9 @@ Klaim yang diuji: *"Dekat ekuator tidak mungkin terjadi upwelling Ekman karena C
 
 | Berkas | Isi |
 |---|---|
-| [Ringkasan_Teknis_K6_Papua_Utara.pdf](laporan/Ringkasan_Teknis_K6_Papua_Utara.pdf) | Ringkasan teknis ≤ 5 halaman: prediksi B1, rumus, masukan bersumber, empat hitungan B3, keterbatasan, pustaka |
-| [Panduan_Membaca_Dashboard_K6.pdf](laporan/Panduan_Membaca_Dashboard_K6.pdf) | Panduan membaca dashboard untuk orang awam |
-| [Penjelasan_Angka_Peta_Grafik_Dashboard_K6.pdf](laporan/Penjelasan_Angka_Peta_Grafik_Dashboard_K6.pdf) | Penjelasan setiap angka, peta, dan grafik: asal data dan cara hitung |
+| `Ringkasan_Teknis_K6_Papua_Utara.pdf` | Ringkasan teknis ≤ 5 halaman: prediksi B1, rumus, masukan bersumber, empat hitungan B3, keterbatasan, pustaka |
+| `Panduan_Membaca_Dashboard_K6.pdf` | Panduan membaca dashboard untuk orang awam |
+| `Penjelasan_Angka_Peta_Grafik_Dashboard_K6.pdf` | Penjelasan setiap angka, peta, dan grafik: asal data dan cara hitung |
 
 ## Isi repositori
 
