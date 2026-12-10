@@ -5,15 +5,15 @@
 Kasus: pantai Sarmi–Jayapura (138–141° BT, 0–3° LS), Januari 2015 – Desember 2024.
 Klaim yang diuji: *"Dekat ekuator tidak mungkin terjadi upwelling Ekman karena Coriolis hampir nol."* → **SALAH**.
 
-## Anggota kelompok
+## Anggota dan pembagian kerja
 
-| No. | Nama | NIM |
-|---|---|---|
-| 1 | Yusuf Ahmad Rayhan | 12924018 |
-| 2 | Manuel Partogi Siagian | 12924037 |
-| 3 | Gellang Shaka Bumi | 12924047 |
-| 4 | Keenandyo Adelghassan Xavier | 12924053 |
-| 5 | Raditya Ramadhan | 12923009 |
+| No. | Nama | NIM | Tugas |
+|---|---|---|---|
+| 1 | Raditya Ramadhan | 12923009 | Unduh dan kendali mutu semua data; pasut Lombrum (D1); batimetri GEBCO (D8) dan garis pantai |
+| 2 | Yusuf Ahmad Rayhan | 12924018 | Angin ERA5 (D7): transpor Ekman, Ekman pumping, budget panas; prediksi B1; tab 6 |
+| 3 | Manuel Partogi Siagian | 12924037 | SST OSTIA (D4) dan klorofil (D5); lebar zona dingin; tab 2 Peta |
+| 4 | Gellang Shaka Bumi | 12924047 | GLORYS (D6): arus pantai, MLD, D20, N², R; integrasi dashboard dan GitHub; ringkasan teknis |
+| 5 | Keenandyo Adelghassan Xavier | 12924053 | Muka laut DUACS (D3) dan Niño3.4 (D10): regresi, lag-korelasi; tab 5 Uji klaim; tab 7 Skenario |
 
 ## Hasil utama
 

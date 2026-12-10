@@ -90,7 +90,7 @@ def TABLE(rows, head=("Elemen di dashboard", "Nilai dan artinya", "Asal data", "
 # ================= Judul =================
 doc.add_heading("Penjelasan Angka, Peta, dan Grafik Dashboard", 0)
 P("Kelompok 6 · Pantai utara Papua (Sarmi–Jayapura): upwelling dekat ekuator? · Data 2015–2024", b=True)
-P("Anggota: Yusuf Ahmad Rayhan (12924018), Manuel Partogi Siagian (12924037), Gellang Shaka Bumi (12924047), Keenandyo Adelghassan Xavier (12924053), Raditya Ramadhan (12923009)", i=True)
+P("Anggota: Raditya Ramadhan (12923009), Yusuf Ahmad Rayhan (12924018), Manuel Partogi Siagian (12924037), Gellang Shaka Bumi (12924047), Keenandyo Adelghassan Xavier (12924053)", i=True)
 P("Dashboard: https://gellangbumi2004-byte.github.io/ospan-k6-papua-utara/  ·  Kode: folder scripts/ di repositori yang sama", i=True)
 P(f"Dokumen ini menjelaskan setiap elemen yang tampil di dashboard: apa artinya, dari dataset mana asalnya, dan bagaimana angkanya dihitung. "
   f"Semua angka di dokumen ini dibaca dari berkas yang sama dengan yang dibaca dashboard (docs/data/dashboard.json, dibuat {DB['generated']}), "
@@ -329,7 +329,7 @@ TABLE([
 H("10. Tab 8 · Metode & data")
 IMG("g8_metode.png", 11, "Tab 8.")
 P("Tab ini tidak berisi angka hasil baru. Tabel dataset sama dengan bagian 1 dokumen ini; daftar langkah pengolahan merangkum bagian 2–9; "
-  "tabel terakhir berisi nama dan NIM anggota kelompok.")
+  "tabel terakhir berisi nama, NIM, dan pembagian kerja anggota kelompok.")
 
 # ================= 11. Konstistensi =================
 H("11. Hal yang perlu diketahui saat membaca angka")
