@@ -58,6 +58,7 @@ def T(rows, header):
 doc.add_heading("Ringkasan Teknis · Pantai Utara Papua: Upwelling Dekat Ekuator?", 0)
 P("Kelompok 6 · OSPAN Tugas Besar · Sarmi–Jayapura (138–141° BT; 0–3° LS) · Januari 2015–Desember 2024 · "
   "Dashboard: gellangbumi2004-byte.github.io/ospan-k6-papua-utara · Kode & data turunan: github.com/gellangbumi2004-byte/ospan-k6-papua-utara", i=True)
+P("Anggota: Yusuf Ahmad Rayhan (12924018), Manuel Partogi Siagian (12924037), Gellang Shaka Bumi (12924047), Keenandyo Adelghassan Xavier (12924053), Raditya Ramadhan (12923009)", i=True)
 P(f"Putusan klaim “Dekat ekuator tidak mungkin terjadi upwelling Ekman karena Coriolis hampir nol”: SALAH. Upwelling pantai terjadi November–April "
   f"(puncak Februari) oleh angin barat laut; transpor Ekman DJF {sg(djf['M_off_m2s'],1)} m²/s menjauhi pantai, SST pantai {n(abs(dT['Feb']))} °C lebih dingin dari laut lepas, "
   f"klorofil pantai Feb {n(chl['Feb'])} mg/m³ vs Agu {n(chl['Agu'])} mg/m³.", b=True)

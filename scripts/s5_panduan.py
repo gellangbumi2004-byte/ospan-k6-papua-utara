@@ -40,6 +40,7 @@ def TIP(t):
 doc.add_heading("Panduan Membaca Dashboard", 0)
 P("Pantai Utara Papua (Sarmi–Jayapura): Kapan Laut Menjadi Subur?", b=True)
 P("Untuk nelayan, penyuluh, dan petugas dinas · Kelompok 6 OSPAN · Data 2015–2024", i=True)
+P("Anggota: Yusuf Ahmad Rayhan (12924018), Manuel Partogi Siagian (12924037), Gellang Shaka Bumi (12924047), Keenandyo Adelghassan Xavier (12924053), Raditya Ramadhan (12923009)", i=True)
 P(f"Alamat dashboard: {URL}")
 
 H("Apa isi dashboard ini?")

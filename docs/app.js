@@ -329,10 +329,12 @@ function renderMetode() {
   <li>Budget panas tidak mengoreksi penetrasi radiasi surya dan mengabaikan adveksi horizontal.</li></ul>
   <h2>Repositori dan reprodusibilitas</h2>
   <p>Skrip: <code>scripts/s1_small.py</code> (pasut, Chl, Niño3.4, GEBCO) → <code>scripts/s2_main.py</code> (ERA5, OSTIA, GLORYS, SLA) → <code>scripts/s4_dashboard_data.py</code> (berkas dashboard). Data mentah tidak disimpan di repositori (ukuran); ID produk dan domain di atas cukup untuk mengunduh ulang.</p>
-  <h2>Pembagian kerja</h2><table><tr><th>Anggota</th><th>Tugas</th></tr>
-  <tr><td>Anggota 1</td><td>Unduh & kendali mutu data, pasut (D1)</td></tr><tr><td>Anggota 2</td><td>Angin & Ekman (D7), kalkulator</td></tr>
-  <tr><td>Anggota 3</td><td>SST, klorofil, SLA (D3–D5), peta</td></tr><tr><td>Anggota 4</td><td>GLORYS (D6), R, budget panas, ringkasan teknis</td></tr></table>`;
+  <p>Dokumen: <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara/blob/main/laporan/Ringkasan_Teknis_K6_Papua_Utara.pdf" target="_blank">Ringkasan teknis (PDF)</a> · <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara/blob/main/laporan/Panduan_Membaca_Dashboard_K6.pdf" target="_blank">Panduan membaca dashboard (PDF)</a> · <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara/blob/main/laporan/Penjelasan_Angka_Peta_Grafik_Dashboard_K6.pdf" target="_blank">Penjelasan angka, peta, dan grafik (PDF)</a> · <a href="https://github.com/gellangbumi2004-byte/ospan-k6-papua-utara" target="_blank">Repositori</a></p>
+  <h2>Anggota kelompok</h2><table><tr><th>No.</th><th>Nama</th><th>NIM</th></tr>
+  ${ANGGOTA.map(([nm, nim], i) => `<tr><td>${i + 1}</td><td>${nm}</td><td>${nim}</td></tr>`).join("")}</table>`;
 }
+const ANGGOTA = [["Yusuf Ahmad Rayhan", "12924018"], ["Manuel Partogi Siagian", "12924037"], ["Gellang Shaka Bumi", "12924047"],
+                 ["Keenandyo Adelghassan Xavier", "12924053"], ["Raditya Ramadhan", "12923009"]];
 
 const RENDER = {ringkasan: renderRingkasan, peta: renderPeta, stasiun: renderStasiun, prediksi: renderPrediksi,
                 klaim: renderKlaim, kalkulator: renderKalkulator, skenario: renderSkenario, metode: renderMetode};

@@ -8,3 +8,4 @@ scipy
 matplotlib
 utide
 python-docx
+playwright  # hanya untuk s7 dan s8
